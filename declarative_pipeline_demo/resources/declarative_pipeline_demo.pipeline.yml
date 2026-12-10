@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    declarative_pipeline_demo:
+      name: Declarative Pipeline Demo
+      libraries:
+        - glob:
+            include: ../src/declarative_pipeline_demo/transformations/**
+      catalog: workspace
+      channel: CURRENT
+      continuous: false
+      parent_path: ../src/declarative_pipeline_demo
+      photon: true
+      root_path: ../src/declarative_pipeline_demo
+      schema: default
+      serverless: true
+      testing:
+        sources:
+          - glob:
+              include: /Workspace/Users/asifbrohi@hotmail.co.uk/New Pipeline 2026-12-10 22:13/tests/**
