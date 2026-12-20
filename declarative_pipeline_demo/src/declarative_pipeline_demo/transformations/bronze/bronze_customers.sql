@@ -1,3 +1,8 @@
+-------------------------------------------------------
+--Building a streaming table for raw customers 
+
+-------------------------------------------------------
+-- Requires streaming table as new json files are added into volume 
 CREATE OR REFRESH STREAMING TABLE dev.databricks_demo_bronze.raw_customers AS
 SELECT 
     *,
