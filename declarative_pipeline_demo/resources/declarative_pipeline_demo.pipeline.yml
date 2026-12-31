@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    declarative_pipeline_demo:
+      name: Declarative Pipeline Demo
+      libraries:
+        - glob:
+            include: ../src/declarative_pipeline_demo/transformations/**
+      catalog: dev
+      channel: CURRENT
+      continuous: false
+      parent_path: /Workspace/Users/asifbrohi@hotmail.co.uk
+      photon: true
+      root_path: ../src/declarative_pipeline_demo
+      schema: databricks_demo_bronze
+      serverless: true
+      testing:
+        sources:
+          - glob:
+              include: ../src/declarative_pipeline_demo/tests/**
