@@ -6,6 +6,7 @@ CREATE OR REFRESH STREAMING TABLE dev.databricks_demo_silver.customers
 AS
 SELECT 
   customer_id,
+  name as customer_name,
   address as full_address,
   city, 
   country,
