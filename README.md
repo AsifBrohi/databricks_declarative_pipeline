@@ -32,22 +32,22 @@ Two Python classes create the source data:
 Status updates have their own class because they arrive after an order is placed. New statuses can be generated and ingested without creating new orders.
  
 ## Project structure
- 
 ```text
-declarative_pipeline_demo/
-├── databricks.yml          # Bundle configuration and targets
-├── transformation/
-│   ├── bronze/             # Streaming tables: raw JSON ingestion
-│   │   └── *.sql
-│   ├── silver/             # Streaming tables: cleaned data
-│   │   └── *.sql
-│   └── gold/               # Materialised views: dimensions and facts
-│       └── *.sql
+.
+├── declarative_pipeline_demo/
+│   ├── databricks.yml          # Bundle configuration and targets
+│   └── transformation/
+│       ├── bronze/             # Streaming tables: raw JSON ingestion
+│       │   └── *.sql
+│       ├── silver/             # Streaming tables: cleaned data
+│       │   └── *.sql
+│       └── gold/               # Materialised views: dimensions and facts
+│           └── *.sql
+├── notebooks/                  # Python classes that generate the JSON files
 └── README.md
 ```
  
 Execution order is not defined anywhere in the project. Databricks works it out from the references between tables.
- 
 ## SQL patterns
  
 Simplified examples of the pattern used in each layer.
